@@ -1,0 +1,49 @@
+# run: mamba env create --file seismic_ccs_monitoring_env.yml
+name: seismic_ccs_monitoring_env
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+
+# general dependencies
+- python
+- pip
+- tqdm
+- jupyter
+- jupyterlab
+- nb_conda_kernels      
+
+# ML libraries 
+- pytorch-cpu
+
+# array processing
+- numpy
+- pandas
+- xarray
+- h5py
+- netcdf4
+
+# plotting
+- matplotlib
+- seaborn
+
+# parallel processing
+- dill
+- mpire
+- joblib
+
+# general scientific libraries
+- scipy
+- scikit-learn
+- scikit-image
+- pygad
+- shapely
+- segyio
+- cartopy
+- obspy
+
+- pip:
+  - zuko
+  - pyrocko
+  - git+https://github.com/dominik-strutz/GeoBED
+  - convertbng

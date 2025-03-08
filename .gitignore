@@ -1,0 +1,14 @@
+/_legacy
+
+/data/waveforms
+/data/00_c_convergence
+/figures
+
+/.vscode
+**/.pytest_cache
+**/__pycache__
+**/*.pyc
+**/*.pt
+**/*.json
+**/*.geojson
+**/*.nc
