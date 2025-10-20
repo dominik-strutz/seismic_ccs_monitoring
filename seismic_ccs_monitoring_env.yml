@@ -45,5 +45,5 @@ dependencies:
 - pip:
   - zuko
   - pyrocko
-  - git+https://github.com/dominik-strutz/GeoBED
+  - git+https://github.com/dominik-strutz/GeoBED@9947756e8b4eb53a52b081844c73e4db9be32585
   - convertbng
