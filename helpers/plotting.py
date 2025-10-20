@@ -169,10 +169,9 @@ def plot_test_data_samples(
     BED_class,
     n_samples,
     show=False,
-    ):
-    
+    ):    
     design = torch.from_numpy(
-        seismic_stations[['x', 'y', 'depth', 'rms_noise']].values).float()
+        seismic_stations[['x', 'y', 'depth', 'rms_noise_vert', 'rms_noise_hor']].values).float()
     # set elevation to 0
     design[:, 2] = 0
     
@@ -183,7 +182,7 @@ def plot_test_data_samples(
 
     clean_samples = test_data_dist.mean
     noisy_samples = test_data_dist.sample()
-    
+
     # with style.context('./mpl_stylesheet.mplstyle'):
     fig = plt.figure(figsize=(12, 3))
     ax_dict = fig.subplot_mosaic(
@@ -200,13 +199,13 @@ def plot_test_data_samples(
     ax_dict['a'].hist2d(
         sta_dist,
         clean_samples.flatten().numpy(),
-        range=[(100, 250), (10, 50)],
+        range=[(100, 250), (0, 20)],
         bins=[50, 100], cmap='Greens', cmin=1)
 
     ax_dict['b'].hist2d(
         sta_dist,
         noisy_samples.flatten().numpy(),
-        range=[(100, 250), (10, 50)],
+        range=[(100, 250), (0, 20)],
         bins=[50, 100], cmap='Greens', cmin=1)
 
     for ax in list(ax_dict.values())[:2]:
@@ -222,7 +221,7 @@ def plot_test_data_samples(
                 va='bottom',
                 color='black',)
             
-        ax.set_ylim(10, 50)
+        ax.set_ylim(0, 20)
         ax.set_xlim(100, 250)
         ax.set_ylabel('tt [s]')
         ax.set_xlabel('distance (km)')

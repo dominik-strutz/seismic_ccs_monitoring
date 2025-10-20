@@ -1,3 +1,4 @@
+import math
 import torch
 import xarray as xr
 
@@ -28,4 +29,4 @@ class Forward_Function:
         data = torch.abs(data)
         # data = torch.cdist(m, d[..., :3], p=2) / 6000
         
-        return data
+        return data * (1 - (1.025/math.sqrt(3)))

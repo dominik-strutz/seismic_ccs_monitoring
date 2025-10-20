@@ -12,7 +12,7 @@ endurance_data = pd.read_csv(
 hornsea_4_data   = pd.read_csv(
     'data/geographic_data/hornsea_4_data.csv')
 seismic_stations = pd.read_csv(
-    'data/geographic_data/seismic_stations.csv')
+    'data/geographic_data/seismic_stations_three_component.csv')
 
 # load pickled NYMA_array from file
 with open('data/geographic_data/NYMA_array.pkl', 'rb') as f:
